@@ -69,7 +69,7 @@
     }
 
     .summary_greeting {
-        display: none;
+        margin-top: 16px;
     }
 
     .summary_content {
@@ -87,6 +87,7 @@
     .summary_btn_middle_container,
     .summary_btn_bottom_container {
         gap: 16px;
+        overflow: hidden;
     }
 
     .summary_btn {
@@ -118,6 +119,12 @@
 
     .summary_dealine_container {
         font-size: 16px;
+    }
+}
+
+@media (max-width: 900px) {
+    .summary_greeting {
+        display: none;
     }
 }
 

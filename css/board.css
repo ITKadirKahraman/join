@@ -17,6 +17,10 @@ main {
     scrollbar-color: var(--color-menuBoard-background) var(--color-background);
 }
 
+.board-main {
+    overflow: hidden;
+}
+
 .board {
     width: 100%;
     max-width: 1440px;

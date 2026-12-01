@@ -3,6 +3,10 @@
 /* Bis 1200 px (wie die Menüs des Teams): Seitenleiste ist unten, Spalten stehen untereinander, "Move to" ersetzt das Ziehen */
 
 @media (max-width: 1200px) {
+    .board-main {
+        overflow-y: auto;
+    }
+
     .menuBoardResponsive {
         display: flex;
     }

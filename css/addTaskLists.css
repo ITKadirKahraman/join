@@ -95,6 +95,18 @@
     flex-wrap: wrap;
 }
 
+.assign__more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--color-menuBoard-background);
+    color: var(--color-white);
+    font-size: 14px;
+}
+
 /* Subtasks */
 
 .subtaskInput {

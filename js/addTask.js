@@ -8,6 +8,8 @@ let subtasks = [];
 let priority = "medium";
 /** @type {Task|null} The task you are editing (the page was opened with ?edit=...), or null when you are making a new one */
 let editedTask = null;
+/** @type {number} How many avatars are shown before the "+N" bubble appears */
+const MAX_VISIBLE_AVATARS = 3;
 
 /** @type {string[]} The fields you have to fill in. Each one has an error line with the id <field>-error. */
 const REQUIRED_FIELDS = ["taskTitle", "taskDueDate", "taskCategory"];
@@ -43,10 +45,16 @@ function renderContactOptions() {
     document.getElementById("contactOptions").innerHTML = options.join("");
 }
 
-/** Draws the round initials of the picked contacts below the menu. */
+/** Draws the round initials of the picked contacts (max. 3) and a "+N" bubble for the rest. */
 function renderSelectedContacts() {
     const selected = contacts.filter((contact) => selectedContactIds.includes(contact.id));
-    document.getElementById("selectedContacts").innerHTML = selected.map(TasksTemplate.selectedAvatar).join("");
+    const visible = selected.slice(0, MAX_VISIBLE_AVATARS);
+    const hiddenCount = selected.length - visible.length;
+    let html = visible.map(TasksTemplate.selectedAvatar).join("");
+    if (hiddenCount > 0) {
+        html += `<span class="assign__more" title="${hiddenCount} more">+${hiddenCount}</span>`;
+    }
+    document.getElementById("selectedContacts").innerHTML = html;
 }
 
 /**

@@ -80,6 +80,15 @@ async function loadSummary() {
     }
 }
 
+document.querySelectorAll(".summary_btn").forEach((btn) => {
+    const link = btn.querySelector(".summaryLink");
+    if (!link) return;
+    btn.style.cursor = "pointer";
+    btn.addEventListener("click", () => {
+        window.location.href = link.href;
+    });
+});
+
 let greetingTimer;
 
 function updateGreetingForScreenSize() {
@@ -113,7 +122,7 @@ function init() {
 
 init();
 
-window.matchMedia("(max-width: 1200px)")
+window.matchMedia("(max-width: 980px)")
     .addEventListener("change", updateGreetingForScreenSize);
 
 window.addEventListener("pageshow", updateGreetingForScreenSize);
