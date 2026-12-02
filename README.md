@@ -81,7 +81,7 @@ Page logic, API communication, database operations, and HTML templates are separ
 
 | File                   | Responsibility                                          |
 | ---------------------- | ------------------------------------------------------- |
-| `script.js`            | Shared functionality, session handling, navigation, profile menu |
+| `js/script.js`           | Shared functionality, session handling, navigation, profile menu |
 | `login.js`             | Login and guest login                                   |
 | `authApi.js`           | Authentication-related database requests                |
 | `signup.js`            | Signup form validation                                  |
