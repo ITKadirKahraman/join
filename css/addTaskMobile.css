@@ -31,9 +31,10 @@
             align-items: stretch;
         }
     .addTask__buttons {
-            flex-wrap: wrap;
-            justify-content: flex-end;
-        }
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    gap: 12px;
+}
 }
 
 @media (max-width: 420px) {
