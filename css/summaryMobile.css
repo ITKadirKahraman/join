@@ -87,7 +87,7 @@
     .summary_btn_middle_container,
     .summary_btn_bottom_container {
         gap: 16px;
-        overflow: hidden;
+       
     }
 
     .summary_btn {

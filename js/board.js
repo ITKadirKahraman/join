@@ -137,13 +137,23 @@ async function deleteTask(taskId) {
  * @param {string} newStatus
  */
 async function moveTask(taskId, newStatus) {
+  
+
     const task = findTask(taskId);
-    const oldStatus = task.status;
-    if (!task || oldStatus === newStatus) {
+
+    if (!task) {
         return;
     }
+
+    const oldStatus = task.status;
+
+    if (oldStatus === newStatus) {
+        return;
+    }
+
     task.status = newStatus;
     renderBoard();
+
     try {
         await TasksApi.saveTask(task);
     } catch {
@@ -217,6 +227,7 @@ function handleDrop(event) {
     clearDropMarks();
     moveTask(Number(event.dataTransfer.getData("text/plain")), list.dataset.status);
 }
+console.log("DROP wurde ausgelöst");
 
 /* ---------- Events ---------- */
 

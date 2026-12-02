@@ -41,6 +41,7 @@ body {
   height: var(--header-height);
   display: block;
   object-fit: contain;
+  view-transition-name: join-logo;
 }
 
 .header-signup {
@@ -311,7 +312,7 @@ input:focus-visible {
 ========================= */
 
 .login-error {
-  min-height: 1em;
+  min-height: 20px;
   margin: 0;
   color: var(--color-error);
   text-align: center;
