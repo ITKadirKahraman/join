@@ -325,12 +325,12 @@ input:focus-visible {
     margin: 0;
     color: var(--color-error);
     text-align: left;
-    font-size: 14px;
-    line-height: 20px;
+    font-size: 16px;
+    line-height: 22px;
 }
 
-.input-error {
-  border-color: var(--color-error);
+.input-container input.input-error {
+    border: 1px solid var(--color-error);
 }
 
 @media (max-width: 420px) {
