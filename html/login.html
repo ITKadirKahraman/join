@@ -41,32 +41,38 @@
 
       <form class="login-form" id="login-form" novalidate>
         <!-- Email -->
-        <div class="input-container">
-          <label for="email" class="visually-hidden">Email address</label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Email"
-            autocomplete="off"
-          />
-          <img class="input-icon" src="../assets/icons/mail.png" alt="" />
-        </div>
+       <div class="login-field">
+  <div class="input-container">
+    <label for="email" class="visually-hidden">Email address</label>
+    <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="Email"
+      autocomplete="off"
+    />
+    <img class="input-icon" src="../assets/icons/mail.png" alt="" />
+  </div>
+  <p class="login-field-error" id="email-error" role="alert"></p>
+</div>
 
         <!-- Password -->
-        <div class="input-container">
-          <label for="password" class="visually-hidden">Password</label>
-          <input
-            type="password"
-            id="password"
-            name="password"
-            placeholder="Password"
-            autocomplete="off"
-          />
-          <img class="input-icon" src="../assets/icons/mail1.png" alt="" />
-        </div>
+     <div class="login-field">
+  <div class="input-container">
+    <label for="password" class="visually-hidden">Password</label>
+    <input
+      type="password"
+      id="password"
+      name="password"
+      placeholder="Password"
+      autocomplete="off"
+    />
+    <img class="input-icon" src="../assets/icons/mail1.png" alt="" />
+  </div>
+  <p class="login-field-error" id="password-error" role="alert"></p>
+</div>
 
-         <p class="login-error" id="login-error" role="alert"></p>
+         
 
          <!-- Buttons -->
           <div class="login-buttons">                                                   
