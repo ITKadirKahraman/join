@@ -9,7 +9,10 @@
    With overflow:hidden on body too, the extra part was hidden instead of scrollable on short
    screens. height:100vh keeps body screen-sized; .main-content scrolls on its own instead. */
 body {
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 /* =========================
@@ -81,14 +84,12 @@ body {
 .main-content {
   width: 100%;
   box-sizing: border-box;
-  flex: 1;
+  flex: 1 0 auto;
   min-height: 0;
   display: flex;
   justify-content: center;
-  align-items: safe center;
+  align-items: center;
   padding: 30px 20px;
-  overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 /* =========================
@@ -284,13 +285,14 @@ input:focus-visible {
 ========================= */
 
 .footer {
-  margin-top: auto;
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 35px;
-  gap: 16px;
-  padding: 0;
+  flex-wrap: wrap;
+  min-height: 35px;
+  gap: 8px 16px;
+  padding: 8px 16px;
+  box-sizing: border-box;
 }
 
 .footer a {
