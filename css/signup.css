@@ -85,6 +85,8 @@
 .signup-input {
   position: relative;
   width: 100%;
+  display: grid;
+  grid-template-rows: var(--input-height) 22px;
 }
 
 .signup-input input {
@@ -203,7 +205,7 @@
   color: var(--color-error);
   font-size: 16px;
   line-height: 22px;
-margin: 0;
+  margin: 0;
   min-height: 22px;
   text-align: left;
   align-self: flex-start;
@@ -211,13 +213,15 @@ margin: 0;
 }
 
 .error-message:empty {
-  display: none;
+  visibility: hidden;
 }
 
-.input-error {
+
+
+.signup-input input.input-error,
+.signup-input input.input-error:focus {
   border-color: var(--color-error);
 }
-
 @media (max-width: 900px) {
   .signup-card {
     width: 396px;

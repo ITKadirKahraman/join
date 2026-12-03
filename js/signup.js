@@ -95,7 +95,7 @@ function createErrorElement(input, wrapper) {
   error.className = "error-message";
   error.id = `${input.id}-error`;
   error.setAttribute("aria-live", "polite");
-  wrapper.after(error);
+  wrapper.append(error);
   input.setAttribute("aria-describedby", error.id);
   return error;
 }
@@ -107,9 +107,9 @@ function createErrorElement(input, wrapper) {
  */
 function getErrorElement(input) {
   const wrapper = input.closest(".signup-input");
-  const next = wrapper.nextElementSibling;
-  if (next && next.classList.contains("error-message")) return next;
-  return createErrorElement(input, wrapper);
+  const error = wrapper.querySelector(".error-message");
+
+  return error || createErrorElement(input, wrapper);
 }
 
 /**
