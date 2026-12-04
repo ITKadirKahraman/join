@@ -1,6 +1,9 @@
 .signup-page {
-  height: 100vh;
+  min-height: 100vh;
+  height: auto;
   background-color: var(--color-background);
+  display: flex;
+  flex-direction: column;
 }
 
 .signup-header {
@@ -224,12 +227,12 @@
 }
 @media (max-width: 900px) {
   .signup-card {
-    width: 396px;
-    height: 595px;
+    width: min(396px, 100%);
+    min-height: 595px;
+    height: auto;
     padding: var(--login-card-gap) 16px;
     gap: var(--login-card-gap);
     border-radius: var(--login-card-radius);
-    margin-top: 150px;
   }
 
   .title-underline {
