@@ -99,8 +99,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: var(--login-card-width);
-  min-height: 449px;
+width: 652px;
+  height: 449px;
   box-sizing: border-box;
   background-color: var(--login-card-background);
   border-radius: var(--login-card-radius);
