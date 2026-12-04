@@ -100,6 +100,10 @@ function logout() {
  * @param {Event} event
  */
 function handleMenuClose(event) {
+    if (event.target.closest(".profileMenu")) {
+        return;
+    }
+
     if (!event.target.closest(".circle")) {
         closeProfileMenus();
     }
