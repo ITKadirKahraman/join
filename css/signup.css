@@ -97,8 +97,8 @@
   height: var(--input-height);
   padding: 0 40px 0 16px;
   box-sizing: border-box;
-  border: var(--input-border-width) solid var(--color-border-light);
-  border-radius: var(--login-button-radius);
+  border: 1px solid #686868;
+border-radius: 10px;
   outline: none;
 
   font-family: var(--font-family);
