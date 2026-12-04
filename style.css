@@ -47,20 +47,3 @@ body {
         content: url(./assets/icons/joinMobile.svg);
     }
 }
-
-.start-content img {
-    view-transition-name: join-logo;
-}
-
-@view-transition {
-    navigation: auto;
-}
-
-::view-transition-new(root) {
-    animation-delay: 1.9s;
-    animation-fill-mode: both;
-}
-
-::view-transition-group(join-logo) {
-    animation-duration: 1.9s;
-}
