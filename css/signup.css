@@ -102,7 +102,7 @@ border-radius: 10px;
   outline: none;
 
   font-family: var(--font-family);
-  font-size: var(--input-font-size);
+font-size: 20px;
   font-weight: var(--input-font-weight);
   line-height: var(--input-line-height);
 }
@@ -122,10 +122,10 @@ border-radius: 10px;
 .input-icon {
   position: absolute;
   right: 16px;
-  top: 50%;
+  top: calc(var(--input-height) / 2);
   transform: translateY(-50%);
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   object-fit: contain;
 }
 
