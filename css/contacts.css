@@ -1,28 +1,3 @@
-/* Variablen dieser Seite (stehen hier, damit root.css nicht geändert werden muss) */
-:root {
-    --touch-target: 44px;
-    --contacts-list-width: 456px;
-    --contacts-gap: 48px;
-    --color-contacts-text: #2a3647;
-    --color-contacts-link: #0069c9;
-    --color-contacts-link-on-dark: #8fd0ff;
-    --color-contacts-hover: #e7eaee;
-    --color-contacts-action-hover: #0069c9;
-    --color-overlay-backdrop: rgba(0, 0, 0, 0.5);
-    --color-contacts-error: #c0172e;
-    --color-contacts-placeholder-avatar: #a3a3a3;
-    --color-contacts-divider: #d1d1d1;
-    --color-contacts-surface: #ffffff;
-    --color-avatar-orange: #c2410c;
-    --color-avatar-violet: #6d28d9;
-    --color-avatar-magenta: #a21caf;
-    --color-avatar-teal: #0e7490;
-    --color-avatar-green: #047857;
-    --color-avatar-amber: #b45309;
-    --color-avatar-rose: #be123c;
-    --color-avatar-indigo: #4338ca;
-}
-
 /* Reset nur für diese Seite und ihre Fenster: gilt auch, wenn ../style.css nicht geladen wird */
 body {
     margin: 0;

@@ -64,6 +64,7 @@ function getMenuBoardResponsive() {
         <a class="menuItems" href="../html/addTask.html"> <img src="../assets/icons/addTask.svg" alt="Add Task Icon">Add Task</a>
         <a class="menuItems" href="../html/board.html"> <img src="../assets/icons/board.svg" alt="Board Icon">Board</a>
         <a class="menuItems" href="../html/contacts.html"> <img src="../assets/icons/contacts.svg" alt="Contacts Icon">Contacts</a>
+        <a class="menuItems menuItems--login" href="../html/login.html" hidden><p>Log in</p></a>
     </nav>
     `;
 }

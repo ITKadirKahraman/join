@@ -14,57 +14,6 @@ The project was developed as a group project at Developer Akademie.
 
 ![JOIN Add Task page](./assets/img/addTask.png)
 
-## Features
-
-### Task Management
-
-- Create, edit, and delete tasks
-- Kanban board with four workflow stages:
-  - To do
-  - In progress
-  - Await feedback
-  - Done
-- Drag and drop to move tasks
-- Alternative **Move to** menu on smaller screens
-- Search tasks by title or description
-- Assign contacts to tasks
-- Set due dates and priorities
-- Choose between Technical Task and User Story
-- Create and manage subtasks, track subtask progress
-
-### Contact Management
-
-- Alphabetical contact list
-- Detail view for individual contacts
-- Add, edit, and delete contacts
-- Assign contacts to tasks
-- Deleted contacts are removed from task assignments
-
-### Summary Dashboard
-
-- Total number of tasks
-- Number of tasks per workflow stage
-- Open urgent tasks
-- Nearest deadline among urgent open tasks
-- Greeting based on the time of day
-
-### Authentication & Sessions
-
-- Email and password login
-- Guest login
-- Session handling with `sessionStorage`
-- Access protection for selected pages
-- Profile menu and logout
-
-> **Important:** The signup page validates the form, but account creation is not yet connected to the backend. Registration is unfinished.
-
-### Responsive Design
-
-- Responsive navigation and mobile bottom navigation
-- Adapted Kanban layout for small screens
-- Responsive contact list and detail views
-- Mobile-friendly forms and overlays
-
 ## Tech Stack
 
 | Technology                 | Purpose                                      |

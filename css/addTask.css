@@ -225,49 +225,6 @@
     display: none;
 }
 
-/* Bis 1200 px (wie die Menüs des Teams): untere Leiste, ein Spalte statt zwei, bis 320 px ohne waagerechten Scrollbalken */
-@media (max-width: 1200px) {
-    .addTask {
-        padding: 120px 16px 100px;
-    }
-
-    .addTask__title {
-        margin-bottom: 24px;
-        font-size: 47px;
-    }
-
-    .addTask__columns {
-        flex-direction: column;
-        gap: 24px;
-    }
-
-    .addTask__divider {
-        display: none;
-    }
-
-    .addTask__footer {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .addTask__buttons {
-        flex-wrap: wrap;
-        justify-content: flex-end;
-    }
-}
-
-@media (max-width: 420px) {
-    .priority {
-        gap: 8px;
-    }
-
-    .priority__button {
-        padding: 0 4px;
-        font-size: var(--button-font-size);
-        gap: 6px;
-    }
-}
-
 .menuBoardResponsive {
     display: none;
 } 
@@ -278,4 +235,30 @@
 
 .input-error {
     border-color: #ff3d71;
-    }
+}
+
+/* Farben der runden Kürzel (Kontakte, Add Task, Board): der Kontakt speichert nur den Farbnamen */
+.contact__avatar--orange { background-color: var(--color-avatar-orange); }
+.contact__avatar--violet { background-color: var(--color-avatar-violet); }
+.contact__avatar--magenta { background-color: var(--color-avatar-magenta); }
+.contact__avatar--teal { background-color: var(--color-avatar-teal); }
+.contact__avatar--green { background-color: var(--color-avatar-green); }
+.contact__avatar--amber { background-color: var(--color-avatar-amber); }
+.contact__avatar--rose { background-color: var(--color-avatar-rose); }
+.contact__avatar--indigo { background-color: var(--color-avatar-indigo); }
+/* Runde Kürzel in Add Task und Board (die Farbe kommt aus der Klasse oben) */
+.taskAvatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    margin-right: -8px;
+    border: 2px solid var(--color-white);
+    border-radius: 50%;
+    box-sizing: border-box;
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: 600;
+}

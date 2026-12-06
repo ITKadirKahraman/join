@@ -1,0 +1,366 @@
+@media (max-width: 1200px) {
+    /* TOP HEADER MOBILE */
+    .topHeader {
+        display: none;
+    }
+
+    .topHeaderResponsive {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        max-width: 1560px;
+        z-index: 1000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: var(--page-padding);
+        background: var(--color-progress-bg);
+        box-shadow: 0px 1px 5px rgb(138, 138, 138);
+        padding: 20px 20px;
+    }
+
+    .header {
+        width: 10%;
+    }
+
+    .logo {
+        height: var(--page-gap);
+        width: var(--page-gap);
+    }
+
+    .questionCircle:hover {
+        transform: scale(1.55);
+    }
+
+    .topHeaderResponsive {
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .topHeaderResponsive .header {
+        width: auto;
+        padding: 0;
+    }
+
+    .topHeaderResponsive .nameKuerzel {
+        height: 44px;
+        font-size: var(--button-font-size);
+    }
+
+    /* MENU */
+    .menuBoardResponsive {
+        display: flex;
+        z-index: 100;
+    } 
+
+    .topHeaderResponsive {
+        display: flex;
+    }
+
+    .addTask {
+      
+        padding: 24px 16px 100px;
+        margin-top: 100px;
+        max-height: calc(100vh - 100px);
+    }
+
+    .addTask__title {
+            margin-bottom: 20px;
+            font-size: 47px;
+        }
+    .addTask__columns {
+            flex-direction: column;
+            gap: 24px;
+        }
+    .addTask__divider {
+            display: none;
+        }
+    .addTask__footer {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    .addTask__buttons {
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+    .addTask {
+        padding: 120px 16px 100px;
+    }
+
+    .addTask__title {
+        margin-bottom: 24px;
+        font-size: 47px;
+    }
+
+    .addTask__columns {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    .addTask__divider {
+        display: none;
+    }
+
+    .addTask__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .addTask__buttons {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+    }
+
+    /* BOARD MOBILE */
+        .board-main {
+        overflow-y: auto;
+    }
+
+    .menuBoardResponsive {
+        display: flex;
+    }
+
+    .topHeaderResponsive {
+        display: flex;
+    }
+
+    .board-header {
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .board-actions {
+        width: 100%;
+        margin-left: 0;
+        gap: 12px;
+    }
+
+    .search-container {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+    }
+
+    .board-columns {
+        flex-direction: column;
+        gap: 32px;
+    }
+
+    .column__list {
+        min-height: 0;
+        margin-bottom: 100px;
+    }
+
+    .card__move {
+        display: block;
+    }
+
+    .add-task-btn {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .add-task-btn {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        padding: 0;
+        font-size: 0;
+        gap: 0;
+    }
+
+    .add-task-btn::after {
+        content: "+";
+        color: var(--color-white);
+        font-size: 24px;
+        font-weight: bold;
+        line-height: 1;
+    }
+
+    /* CONTACTS MOBILE */
+    .menuBoardResponsive {
+        display: flex;
+    } 
+
+    .topHeaderResponsive {
+        display: flex;
+    }
+
+    /* The side menu is gone (the bar is at the bottom now), so the 292px of space on the left that was meant for the menu is not needed anymore, just like on the other pages. */
+    .contacts {
+        margin-top: var(--page-padding);
+        min-height: 0;
+        padding: 24px 32px 100px;
+    }
+
+    .contacts__sidebar {
+        max-height: calc(100vh - var(--page-padding) - 124px);
+    }
+}
+
+.addTask__column {
+    gap: 20px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    html.fenster .addTask__close:hover {
+        background-color: var(--color-border-light);
+    }
+}
+
+@media (max-width: 900px) {
+    .contacts {
+        flex-direction: column;
+        gap: 0;
+        padding: 60px 60px 188px 28px;
+        max-width: var(--page-max-width);
+        margin-top: var(--page-padding);
+        max-height: calc(100vh - 50px);
+        box-sizing: border-box; 
+        overflow-y: auto;
+        scrollbar-width: thin;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-color: var(--color-menuBoard-background) var(--color-background);
+        color: var(--color-menuBoard-background);
+        font-family: var(--font-family);
+        padding: 24px 16px 104px;
+        min-height: 0;
+        max-height: calc(100vh - var(--page-padding));
+    }
+
+    .contacts__sidebar {
+        flex: 1 1 auto;
+        max-width: none;
+        max-height: none;
+    }
+
+    .contacts__list {
+        overflow-y: visible;
+    }
+
+    .contacts__add-button {
+        position: fixed;
+        right: 16px;
+        bottom: 96px;
+        z-index: 900;
+        width: 64px;
+        height: 64px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    .contacts__add-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .contacts__add-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .contacts__detail {
+        display: none;
+    }
+
+    .contacts--detail-open .contacts__detail {
+        display: block;
+    }
+
+    .contacts--detail-open .contacts__sidebar {
+        display: none;
+    }
+
+    .contacts__heading {
+        position: relative;
+        padding-right: var(--touch-target);
+    }
+
+    .contacts__back {
+        position: absolute;
+        top: 8px;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: var(--touch-target);
+        height: var(--touch-target);
+        border: unset;
+        border-radius: var(--login-button-radius);
+        background-color: unset;
+        cursor: pointer;
+    }
+
+    .contacts__divider {
+        display: none;
+    }
+
+    .contacts__title {
+        font-size: 47px;
+    }
+
+    .contacts__heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .detail__avatar {
+        flex-basis: 80px;
+        width: 80px;
+        height: 80px;
+        font-size: 32px;
+    }
+
+    .detail__name {
+        font-size: 32px;
+    }
+}
+
+/* Narrow window (phone): one column. */
+@media (max-width: 700px) {
+    html.fenster main.addTask {
+        padding: 24px 16px;
+    }
+
+    html.fenster .addTask__title {
+        margin-bottom: 24px;
+        font-size: 32px;
+    }
+
+    html.fenster .addTask__columns {
+        flex-direction: column;
+        gap: 24px;
+    }
+
+    html.fenster .addTask__divider {
+        display: none;
+    }
+
+    html.fenster .addTask__footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+}
+
+@media (max-width: 420px) {
+    .priority {
+        gap: 8px;
+    }
+
+    .priority__button {
+        padding: 0 4px;
+        font-size: var(--button-font-size);
+        gap: 6px;
+    }
+}

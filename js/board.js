@@ -227,7 +227,6 @@ function handleDrop(event) {
     clearDropMarks();
     moveTask(Number(event.dataTransfer.getData("text/plain")), list.dataset.status);
 }
-console.log("DROP wurde ausgelöst");
 
 /* ---------- Events ---------- */
 
