@@ -7,6 +7,16 @@
     display: none;
 }
 
+@media (max-width: 1450px) {
+    .card__avatars,
+    .taskAvatar {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        gap: 4px;
+        align-items: center;
+    }
+}
+
 @media (max-width: 1200px) {
   body.show-greeting .greeting-screen {
     position: absolute;

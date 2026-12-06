@@ -166,8 +166,22 @@
     cursor: pointer;
 }
 
+@media (max-width: 1450px) {
+    .card__avatars{
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        gap: 4px;
+        align-items: center;
+    }
+}
+
 @media (max-width: 1200px) {
     .card__move {
         display: block;
+    }
+
+    .card__avatars {
+        display: flex;
+        padding-left: 8px;
     }
 }
