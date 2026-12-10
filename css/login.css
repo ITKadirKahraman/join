@@ -269,7 +269,7 @@ input:focus-visible {
   border: var(--guest-button-border-width) solid var(--guest-button-color);
   border-radius: var(--guest-button-radius);
   font-family: var(--guest-button-font-family);
-font-size: 18px;
+ font-size: 18px;
   font-weight: var(--guest-button-font-weight);
   line-height: var(--guest-button-line-height);
   color: var(--guest-button-color);
