@@ -40,13 +40,14 @@
 .signup-card {
   position: relative;
   width: 598px;
-  height: 630px;
+ min-height: 630px;
+  height: auto;
   padding: var(--login-card-padding-y) 88px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--login-card-gap);
+gap: 16px;
   background-color: var(--login-card-background);
   border-radius: var(--login-card-radius);
   box-shadow: var(--login-card-shadow);
@@ -211,13 +212,12 @@ font-size: 20px;
   font-weight: var(--font-weight-regular);
   text-decoration: none;
 }
-
 .error-message {
   color: var(--color-error);
   font-size: 16px;
   line-height: 22px;
   margin: 0;
-  height: 22px;
+  height: 44px;
   box-sizing: border-box;
   overflow: hidden;
   text-align: left;
