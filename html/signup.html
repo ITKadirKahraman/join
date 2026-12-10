@@ -70,7 +70,7 @@
           alt=""
         />
 
-        <form id="signup-form" class="signup-form">
+      <form id="signup-form" class="signup-form" novalidate>
           <div class="signup-input">
             <input
               type="text"
@@ -138,6 +138,8 @@
               <a href="./privacy.html">Privacy policy</a>
             </span>
           </label>
+
+          <p class="error-message privacy-error" id="privacy-error"></p>
 
           <button type="submit" id="signup-button" disabled>Sign up</button>
         </form>

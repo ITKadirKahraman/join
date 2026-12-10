@@ -99,8 +99,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-width: 652px;
-  height: 449px;
+  width: 652px;
+  height: 490px;
   box-sizing: border-box;
   background-color: var(--login-card-background);
   border-radius: var(--login-card-radius);
@@ -317,16 +317,20 @@ input:focus-visible {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap:0;
 }
 
 .login-field-error {
-    min-height: 20px;
+    height: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding-top: 6px;
     margin: 0;
     color: var(--color-error);
     text-align: left;
     font-size: 16px;
     line-height: 22px;
+    overflow: hidden;
 }
 
 .input-container input.input-error {

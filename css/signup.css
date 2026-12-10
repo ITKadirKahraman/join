@@ -7,10 +7,18 @@
 }
 
 .signup-header {
-  position: absolute;
-  top: 65px;
-  left: 77px;
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  min-height: var(--header-height);
+  margin: 0 auto;
+  padding: 67px 122px 0 77px;
+  display: flex;
+  align-items: flex-start;
+  box-sizing: border-box;
+  flex-shrink: 0;
 }
+
 .signup-header img {
   width: var(--page-padding);
   height: var(--header-height);

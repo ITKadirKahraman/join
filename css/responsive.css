@@ -367,13 +367,16 @@
     letter-spacing: 0%;
   }
 
-  .signup-card {
-    width: 396px;
-    height: 595px;
+ .signup-card {
+    width: 100%;
+    max-width: 396px;
+    min-height: 595px;
+    height: auto;
     padding: var(--login-card-gap) 16px;
     gap: var(--login-card-gap);
     border-radius: var(--login-card-radius);
-  }
+    box-sizing: border-box;
+}
 
   .title-underline {
     width: 62px;

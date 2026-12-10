@@ -141,9 +141,8 @@ function renderErrors() {
  * @returns {void}
  */
 function updateButton() {
-  signupButton.disabled = !(
-    privacyCheckbox.checked && signupForm.checkValidity()
-  );
+  const fieldsAreValid = fields.every((field) => field.validity.valid);
+  signupButton.disabled = !fieldsAreValid;
 }
 
 /**
@@ -196,6 +195,12 @@ async function handleSubmit(event) {
   refresh();
   if (signupButton.disabled) return;
 
+  if (!privacyCheckbox.checked) {
+  document.getElementById("privacy-error").textContent =
+    "Bitte akzeptiere die Datenschutzerklärung.";
+  return;
+}
+
   const created = await createAccount();
   if (!created) {
     setError(emailInput, "Diese E-Mail ist schon registriert, oder die Datenbank ist nicht erreichbar.");
@@ -213,9 +218,17 @@ function init() {
   fields.forEach((field) => {
     field.addEventListener("blur", () => markTouched(field));
   });
+
   signupForm.addEventListener("input", refresh);
-  privacyCheckbox.addEventListener("change", updateButton);
-  signupForm.addEventListener("submit", handleSubmit);
+
+  privacyCheckbox.addEventListener("change", () => {
+    if (privacyCheckbox.checked) {
+      document.getElementById("privacy-error").textContent = "";
+    }
+
+    updateButton();
+  });
+
   validateFields();
   updateButton();
 }
