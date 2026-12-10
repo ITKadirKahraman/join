@@ -1,3 +1,6 @@
+
+console.log("SIGNUP.JS WURDE GELADEN");
+
 /** @type {HTMLInputElement} */
 const nameInput = document.getElementById("name");
 /** @type {HTMLInputElement} */
@@ -39,10 +42,13 @@ function nameMessage() {
  */
 function emailMessage() {
   const email = emailInput.value.trim();
+
   if (!email) return "Bitte eine E-Mail-Adresse eingeben.";
+
   if (!EMAIL_REGEX.test(email)) {
     return "Bitte eine gültige E-Mail-Adresse eingeben.";
   }
+
   return "";
 }
 
@@ -52,10 +58,13 @@ function emailMessage() {
  */
 function passwordMessage() {
   const password = passwordInput.value;
+
   if (!password) return "Bitte ein Passwort eingeben.";
+
   if (password.length < MIN_PASSWORD_LENGTH) {
     return `Das Passwort muss mindestens ${MIN_PASSWORD_LENGTH} Zeichen haben.`;
   }
+
   return "";
 }
 
@@ -65,9 +74,11 @@ function passwordMessage() {
  */
 function confirmMessage() {
   if (!confirmInput.value) return "Bitte das Passwort bestätigen.";
+
   if (confirmInput.value !== passwordInput.value) {
     return "Die Passwörter stimmen nicht überein.";
   }
+
   return "";
 }
 
@@ -92,11 +103,14 @@ function validateFields() {
  */
 function createErrorElement(input, wrapper) {
   const error = document.createElement("p");
+
   error.className = "error-message";
   error.id = `${input.id}-error`;
   error.setAttribute("aria-live", "polite");
+
   wrapper.append(error);
   input.setAttribute("aria-describedby", error.id);
+
   return error;
 }
 
@@ -137,7 +151,7 @@ function renderErrors() {
 /* ---------- Button & refresh ---------- */
 
 /**
- * Enables the signup button only if the form is valid and the privacy checkbox is checked.
+ * Enables the signup button only if all four input fields are valid.
  * @returns {void}
  */
 function updateButton() {
@@ -168,45 +182,65 @@ function markTouched(field) {
 }
 
 /**
- * Creates the account in the database; the button stays off while it works
+ * Creates the account in the database; the button stays disabled while it works.
  * @returns {Promise<boolean>} true if the account was created
  */
 async function createAccount() {
   signupButton.disabled = true;
+
   try {
-    await AuthApi.createUser(nameInput.value, emailInput.value, passwordInput.value);
+    await AuthApi.createUser(
+      nameInput.value.trim(),
+      emailInput.value.trim(),
+      passwordInput.value
+    );
+
     return true;
   } catch {
     return false;
   } finally {
-    signupButton.disabled = false;
+    updateButton();
   }
 }
 
 /**
- * Handles form submission: marks all fields as touched, validates, creates the account
- * and logs the new user in.
+ * Handles form submission.
  * @param {SubmitEvent} event - The submit event
  * @returns {Promise<void>}
  */
 async function handleSubmit(event) {
+  console.log("SIGNUP SUBMIT EVENT");
+
   event.preventDefault();
+
   fields.forEach((field) => touched.add(field));
   refresh();
+
   if (signupButton.disabled) return;
 
   if (!privacyCheckbox.checked) {
-  document.getElementById("privacy-error").textContent =
-    "Bitte akzeptiere die Datenschutzerklärung.";
-  return;
-}
+    document.getElementById("privacy-error").textContent =
+      "Bitte akzeptiere die Datenschutzerklärung.";
 
-  const created = await createAccount();
-  if (!created) {
-    setError(emailInput, "Diese E-Mail ist schon registriert, oder die Datenbank ist nicht erreichbar.");
     return;
   }
-  setSession({ type: "user", name: nameInput.value.trim(), email: emailInput.value.trim() });
+
+  const created = await createAccount();
+
+  if (!created) {
+    setError(
+      emailInput,
+      "Diese E-Mail ist schon registriert, oder die Datenbank ist nicht erreichbar."
+    );
+    return;
+  }
+
+  setSession({
+    type: "user",
+    name: nameInput.value.trim(),
+    email: emailInput.value.trim()
+  });
+
   window.location.href = "./summary.html";
 }
 
@@ -220,6 +254,15 @@ function init() {
   });
 
   signupForm.addEventListener("input", refresh);
+  signupForm.addEventListener("submit", handleSubmit);
+
+  signupButton.addEventListener("click", () => {
+    console.log("BUTTON WURDE ANGEKLICKT");
+  });
+
+  // Rest bleibt unverändert
+
+  console.log("FORM:", signupForm, "BUTTON:", signupButton);
 
   privacyCheckbox.addEventListener("change", () => {
     if (privacyCheckbox.checked) {

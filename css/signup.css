@@ -97,7 +97,7 @@
   position: relative;
   width: 100%;
   display: grid;
-  grid-template-rows: var(--input-height) 22px;
+  grid-template-rows: var(--input-height) 44px;
 }
 
 .signup-input input {
@@ -217,10 +217,16 @@ font-size: 20px;
   font-size: 16px;
   line-height: 22px;
   margin: 0;
-  min-height: 22px;
+  height: 22px;
+  box-sizing: border-box;
+  overflow: hidden;
   text-align: left;
   align-self: flex-start;
   width: 100%;
+}
+
+.error-message:empty {
+  visibility: hidden;
 }
 
 .error-message:empty {
