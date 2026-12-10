@@ -1,17 +1,23 @@
 /* Kurze Rückmeldung unten (Toast): wird von Kontakten, Registrierung und später Add Task und Board genutzt. */
+
 .toast {
     position: fixed;
     bottom: 40px;
     left: 50%;
     z-index: 3000;
-    padding: 20px 28px;
+    padding: 24px 40px;
     transform: translateX(-50%);
-    border-radius: 20px 20px 0 20px;
+    border-radius: 20px;
     background-color: var(--color-menuBoard-background);
     color: var(--color-text);
-    font-size: var(--input-font-size);
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    min-width: 320px;
+    box-sizing: border-box;
     animation: toastIn 0.3s ease-out backwards;
 }
+
 
 @keyframes toastIn {
     from { opacity: 0; transform: translate(-50%, 24px); }

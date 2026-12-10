@@ -175,4 +175,13 @@ function showToast(text) {
 
 guardPage();
 window.addEventListener("pageshow", guardPage);
-document.addEventListener("DOMContentLoaded", initHeader);
+document.addEventListener("DOMContentLoaded", () => {
+    initHeader();
+
+    const toastMessage = sessionStorage.getItem("joinToast");
+
+    if (toastMessage) {
+        sessionStorage.removeItem("joinToast");
+        showToast(toastMessage);
+    }
+});

@@ -1,6 +1,4 @@
 
-console.log("SIGNUP.JS WURDE GELADEN");
-
 /** @type {HTMLInputElement} */
 const nameInput = document.getElementById("name");
 /** @type {HTMLInputElement} */
@@ -16,21 +14,17 @@ const signupButton = document.getElementById("signup-button");
 /** @type {HTMLFormElement} */
 const signupForm = document.getElementById("signup-form");
 
-/** @type {RegExp} Basic email format check */
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-/** @type {number} Minimum password length */
 const MIN_PASSWORD_LENGTH = 8;
 
-/** @type {HTMLInputElement[]} All validated input fields */
 const fields = [nameInput, emailInput, passwordInput, confirmInput];
-/** @type {Set<HTMLInputElement>} Fields the user has already interacted with */
 const touched = new Set();
 
 /* ---------- Validation messages ---------- */
 
 /**
  * Validates the name field.
- * @returns {string} Error message, or an empty string if valid
+ * @returns {string}
  */
 function nameMessage() {
   return nameInput.value.trim() ? "" : "Bitte einen Namen eingeben.";
@@ -38,7 +32,7 @@ function nameMessage() {
 
 /**
  * Validates the email field.
- * @returns {string} Error message, or an empty string if valid
+ * @returns {string}
  */
 function emailMessage() {
   const email = emailInput.value.trim();
@@ -54,7 +48,7 @@ function emailMessage() {
 
 /**
  * Validates the password field.
- * @returns {string} Error message, or an empty string if valid
+ * @returns {string}
  */
 function passwordMessage() {
   const password = passwordInput.value;
@@ -70,7 +64,7 @@ function passwordMessage() {
 
 /**
  * Validates the password confirmation field.
- * @returns {string} Error message, or an empty string if valid
+ * @returns {string}
  */
 function confirmMessage() {
   if (!confirmInput.value) return "Bitte das Passwort bestätigen.";
@@ -83,7 +77,7 @@ function confirmMessage() {
 }
 
 /**
- * Sets the custom validity of all fields based on their message functions.
+ * Sets custom validity for all fields.
  * @returns {void}
  */
 function validateFields() {
@@ -96,10 +90,10 @@ function validateFields() {
 /* ---------- Error display ---------- */
 
 /**
- * Creates the error element after the wrapper and links it via aria-describedby.
- * @param {HTMLInputElement} input - The associated input field
- * @param {Element} wrapper - Container of the input field (.signup-input)
- * @returns {HTMLParagraphElement} The newly created error element
+ * Creates an error element for an input.
+ * @param {HTMLInputElement} input
+ * @param {Element} wrapper
+ * @returns {HTMLParagraphElement}
  */
 function createErrorElement(input, wrapper) {
   const error = document.createElement("p");
@@ -115,9 +109,9 @@ function createErrorElement(input, wrapper) {
 }
 
 /**
- * Returns the error element of a field, creating it if necessary.
- * @param {HTMLInputElement} input - The input field
- * @returns {Element} The error element
+ * Returns or creates the error element.
+ * @param {HTMLInputElement} input
+ * @returns {Element}
  */
 function getErrorElement(input) {
   const wrapper = input.closest(".signup-input");
@@ -127,9 +121,9 @@ function getErrorElement(input) {
 }
 
 /**
- * Shows or clears a field's error message and updates its ARIA/CSS state.
- * @param {HTMLInputElement} input - The input field
- * @param {string} message - Error message; an empty string clears the error
+ * Displays or clears an error.
+ * @param {HTMLInputElement} input
+ * @param {string} message
  * @returns {void}
  */
 function setError(input, message) {
@@ -139,7 +133,7 @@ function setError(input, message) {
 }
 
 /**
- * Renders errors for all fields; only touched fields show a message.
+ * Renders errors for touched fields.
  * @returns {void}
  */
 function renderErrors() {
@@ -151,7 +145,7 @@ function renderErrors() {
 /* ---------- Button & refresh ---------- */
 
 /**
- * Enables the signup button only if all four input fields are valid.
+ * Updates the signup button state.
  * @returns {void}
  */
 function updateButton() {
@@ -160,7 +154,7 @@ function updateButton() {
 }
 
 /**
- * Validates all fields, renders errors and updates the button state.
+ * Refreshes validation and UI.
  * @returns {void}
  */
 function refresh() {
@@ -172,8 +166,8 @@ function refresh() {
 /* ---------- Events ---------- */
 
 /**
- * Marks a field as touched and refreshes the UI.
- * @param {HTMLInputElement} field - The field that was touched
+ * Marks a field as touched.
+ * @param {HTMLInputElement} field
  * @returns {void}
  */
 function markTouched(field) {
@@ -182,8 +176,8 @@ function markTouched(field) {
 }
 
 /**
- * Creates the account in the database; the button stays disabled while it works.
- * @returns {Promise<boolean>} true if the account was created
+ * Creates the account in the database.
+ * @returns {Promise<boolean>}
  */
 async function createAccount() {
   signupButton.disabled = true;
@@ -205,12 +199,10 @@ async function createAccount() {
 
 /**
  * Handles form submission.
- * @param {SubmitEvent} event - The submit event
+ * @param {SubmitEvent} event
  * @returns {Promise<void>}
  */
 async function handleSubmit(event) {
-  console.log("SIGNUP SUBMIT EVENT");
-
   event.preventDefault();
 
   fields.forEach((field) => touched.add(field));
@@ -234,6 +226,7 @@ async function handleSubmit(event) {
     );
     return;
   }
+  
 
   setSession({
     type: "user",
@@ -241,11 +234,17 @@ async function handleSubmit(event) {
     email: emailInput.value.trim()
   });
 
-  window.location.href = "./summary.html";
+  signupButton.disabled = true;
+sessionStorage.setItem(
+  "joinToast",
+  "Account created successfully!"
+);
+
+window.location.href = "./summary.html";
 }
 
 /**
- * Registers all event listeners and sets the initial state.
+ * Registers event listeners and initializes the form.
  * @returns {void}
  */
 function init() {
@@ -255,14 +254,6 @@ function init() {
 
   signupForm.addEventListener("input", refresh);
   signupForm.addEventListener("submit", handleSubmit);
-
-  signupButton.addEventListener("click", () => {
-    console.log("BUTTON WURDE ANGEKLICKT");
-  });
-
-  // Rest bleibt unverändert
-
-  console.log("FORM:", signupForm, "BUTTON:", signupButton);
 
   privacyCheckbox.addEventListener("change", () => {
     if (privacyCheckbox.checked) {
