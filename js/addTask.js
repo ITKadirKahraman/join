@@ -40,9 +40,11 @@ function setPriority(newPriority) {
 
 /** Draws the menu with all the contacts from A to Z. The ones you picked are marked. */
 function renderContactOptions() {
-    const sorted = [...contacts].sort((a, b) => a.name.localeCompare(b.name)); // the spread makes a copy, so the original order stays as it is
+    const matching = contacts.filter((contact) => matchesFilter(contact.name));
+    const sorted = matching.sort((a, b) => a.name.localeCompare(b.name)); // filter makes a copy, so the original order stays as it is
     const options = sorted.map((contact) => TasksTemplate.contactOption(contact, selectedContactIds.includes(contact.id)));
-    document.getElementById("contactOptions").innerHTML = options.join("");
+    const none = contacts.length > 0 && options.length === 0 ? "<li class='assign__message'>No contact found</li>" : "";
+    document.getElementById("contactOptions").innerHTML = options.join("") + none;
 }
 
 /** Draws the round initials of the picked contacts (max. 3) and a "+N" bubble for the rest. */
@@ -73,6 +75,7 @@ function toggleContact(contactId) {
 
 /** Opens the contact menu. */
 function openContactMenu() {
+    closeCategoryMenu();
     document.getElementById("contactOptions").hidden = false;
     document.getElementById("assignToggle").setAttribute("aria-expanded", "true");
 }
@@ -80,17 +83,8 @@ function openContactMenu() {
 /** Closes the contact menu. */
 function closeContactMenu() {
     document.getElementById("contactOptions").hidden = true;
+    resetContactSearch();
     document.getElementById("assignToggle").setAttribute("aria-expanded", "false");
-}
-
-/** Opens the contact menu if it is closed, and closes it if it is open. */
-function toggleContactMenu() {
-    const menuIsClosed = document.getElementById("contactOptions").hidden;
-    if (menuIsClosed) {
-        openContactMenu();
-    } else {
-        closeContactMenu();
-    }
 }
 
 /**
@@ -100,6 +94,9 @@ function toggleContactMenu() {
 function closeMenuOnOutsideClick(event) {
     if (!event.target.closest("#assignedTo")) {
         closeContactMenu();
+    }
+    if (!event.target.closest("#categoryDropdown")) {
+        closeCategoryMenu();
     }
 }
 
@@ -111,9 +108,29 @@ function closeMenuOnOutsideClick(event) {
 function checkRequired(fieldId) {
     const field = document.getElementById(fieldId);
     const isEmpty = field.value.trim() === "";
-    document.getElementById(fieldId + "-error").textContent = isEmpty ? "This field is required" : "";
-    field.classList.toggle("input-error", isEmpty);
-    return !isEmpty;
+    const message = isEmpty ? "This field is required" : getDateMessage(field);
+    document.getElementById(fieldId + "-error").textContent = message;
+    field.classList.toggle("input-error", message !== "");
+    return message === "";
+}
+
+/**
+ * Today as "yyyy-mm-dd" in the local time of the user.
+ * @returns {string}
+ */
+function getToday() {
+    const now = new Date();
+    return now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
+}
+
+/**
+ * A due date in the past makes no sense for a new task. A task that is being edited may keep its old date.
+ * @param {HTMLInputElement} field
+ * @returns {string} the error text, or an empty string
+ */
+function getDateMessage(field) {
+    if (field.id !== "taskDueDate" || field.value >= getToday()) return "";
+    return editedTask && editedTask.dueDate === field.value ? "" : "The due date cannot be in the past";
 }
 
 /**
@@ -204,6 +221,7 @@ function clearForm() {
     selectedContactIds = [];
     subtasks = [];
     setPriority("medium");
+    showCategory();
     renderContactOptions();
     renderSelectedContacts();
     renderSubtasks();
@@ -219,8 +237,12 @@ function clearForm() {
 function handleContactActions(action, data) {
     if (action === "set-priority") {
         setPriority(data.priority);
-    } else if (action === "toggle-contact-menu") {
-        toggleContactMenu();
+    } else if (action === "open-contact-menu") {
+        openContactMenu();
+    } else if (action === "toggle-category-menu") {
+        toggleCategoryMenu();
+    } else if (action === "pick-category") {
+        pickCategory(data.value);
     } else if (action === "toggle-contact") {
         toggleContact(Number(data.id));
     }
@@ -266,6 +288,9 @@ function handlePageClick(event) {
  * @param {KeyboardEvent} event
  */
 function handleKeydown(event) {
+    if (event.key === "Escape" && closeOpenMenus()) {
+        return;
+    }
     if (event.key === "Escape" && isWindowMode()) {
         cancelWindow();
     }
@@ -275,6 +300,8 @@ function handleKeydown(event) {
     if (event.target.id === "subtaskInput") {
         event.preventDefault();
         addSubtask();
+    } else if (event.target.id === "assignToggle") {
+        event.preventDefault();
     } else if (event.target.id === "subtaskEditInput") {
         event.preventDefault();
         document.querySelector("[data-action='save-subtask']").click();
@@ -299,6 +326,7 @@ function fillForm(task) {
     document.getElementById("taskDescription").value = task.description;
     document.getElementById("taskDueDate").value = task.dueDate;
     document.getElementById("taskCategory").value = task.category;
+    showCategory();
     setPriority(task.priority);
     selectedContactIds = [...task.assignedTo]; // the spread makes a copy
     subtasks = task.subtasks.map((subtask) => ({ title: subtask.title, done: subtask.done }));
@@ -348,11 +376,13 @@ async function loadContacts() {
 
 /** Hooks the page up. This is the only place with listeners. */
 function init() {
+    document.getElementById("taskDueDate").min = getToday();
     document.addEventListener("click", handlePageClick);
     document.addEventListener("keydown", handleKeydown);
     REQUIRED_FIELDS.forEach((fieldId) => {
         document.getElementById(fieldId).addEventListener("blur", () => checkRequired(fieldId));
     });
+    initDropdowns();
     document.getElementById("addTaskForm").addEventListener("input", refreshShownErrors);
     document.getElementById("addTaskForm").addEventListener("submit", handleSubmit);
     if (isWindowMode()) {
