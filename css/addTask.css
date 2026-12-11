@@ -105,10 +105,8 @@
     margin: 0;
     color: var(--color-error);
     font-size: 14px;
-}
-
-.field__error:empty {
-    display: none;
+    line-height: 21px;
+    min-height: 21px; /* Platz bleibt reserviert, damit die Felder beim Anzeigen der Meldung nicht springen */
 }
 
 /* Priorität */
@@ -261,4 +259,41 @@
     color: var(--color-white);
     font-size: 14px;
     font-weight: 600;
+}
+
+/* Hover für Prioritäts-Knöpfe und die Kontaktauswahl */
+@media (hover: hover) and (pointer: fine) {
+    .priority__button:hover {
+        box-shadow: var(--shadow-prio-button), 0 0 0 1px var(--secondary-color);
+    }
+
+    #assignToggle:hover {
+        border-color: var(--secondary-color);
+    }
+}
+
+/* Clear und Create Task bleiben unten im sichtbaren Bereich (Figma/Video: immer unten, egal wie viel eingegeben wird) */
+.addTask__footer {
+    position: sticky;
+    bottom: -48px;
+    z-index: 5;
+    margin-bottom: -48px;
+    padding: 16px 0 48px;
+    background-color: var(--color-background);
+}
+
+@media (max-width: 1200px) {
+    .addTask__footer {
+        bottom: -30px;
+        margin-bottom: 0;
+        padding: 12px 0;
+    }
+}
+
+/* Sehr niedrige Fenster (z. B. Handy quer): Knöpfe am Ende der Seite, damit sie nicht unter der Navigation liegen */
+@media (max-height: 600px) {
+    .addTask__footer {
+        position: static;
+        margin-bottom: 0;
+    }
 }
