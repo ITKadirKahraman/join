@@ -91,7 +91,7 @@
   border-radius: var(--login-card-radius);
   background-color: var(--color-white);
   color: var(--color-menuBoard-background); 
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.1s ease, color 0.1s ease, transform 0.1s ease;
 
   & img {
     width: 69px;
@@ -147,7 +147,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 64px;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    font-size: clamp(32px, 3.4vw, 64px);
     font-weight: var(--button-font-weight);
 }
 
@@ -196,7 +198,9 @@
 }
 
 .summary_greeting_person {
-    font-size: 64px;
+    overflow-wrap: break-word;
+    max-width: 100%;
+    font-size: clamp(32px, 3.4vw, 64px);
     font-weight: var(--button-font-weight);
     color: var(--secondary-color);
     text-align: center;
@@ -209,4 +213,11 @@
 
 .topHeaderResponsive {
     display: none;
+}
+
+/* Hover für die Links in den Kacheln */
+@media (hover: hover) and (pointer: fine) {
+    .summaryLink:hover {
+        text-decoration: underline;
+    }
 }
