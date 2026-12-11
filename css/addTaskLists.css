@@ -16,6 +16,11 @@
     background-repeat: no-repeat;
 }
 
+/* Open: the little arrow points up (Figma) */
+.assign__toggle[aria-expanded="true"] {
+    background-image: linear-gradient(135deg, transparent 50%, var(--color-menuBoard-background) 50%), linear-gradient(45deg, var(--color-menuBoard-background) 50%, transparent 50%);
+}
+
 .assign__options {
     position: absolute;
     top: calc(100% + 4px);
@@ -51,7 +56,12 @@
 }
 
 .assign__option:hover {
-    background-color: var(--color-hover-light);
+    background-color: var(--color-menuBoard-background);
+    color: var(--color-white);
+}
+
+.assign__toggle::placeholder {
+    color: var(--color-menuBoard-background);
 }
 
 .assign__option[aria-pressed="true"] {
@@ -88,11 +98,26 @@
 
 .assign__message {
     padding: 8px 12px;
+    color: var(--color-placeholder);
 }
 
 .assign__selected {
     display: flex;
     flex-wrap: wrap;
+    min-height: 42px;
+}
+
+/* Category: the select stays in the page (it keeps the value), the list you see is the same as in "Assigned to" */
+.categorySelect {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.categorySelect.input-error + .assign__toggle {
+    border-color: #ff3d71;
 }
 
 .assign__more {
@@ -152,7 +177,7 @@
 
 .subtaskInput__actions {
     display: flex;
-    gap: 8px;
+    gap: 0;
 }
 
 .subtaskInput__actions button,
@@ -164,15 +189,20 @@
     color: var(--color-menuBoard-background);
 }
 
-.subtaskInput__actions .subtaskInput__confirm,
-.subtaskList__actions .subtaskList__confirm {
-    background-color: var(--color-menuBoard-background);
+.subtaskInput__actions button + button,
+.subtaskList__actions button + button {
+    border-left: 1px solid var(--color-border-light);
+    border-radius: 0;
 }
 
 .subtaskList {
     margin: 0;
     padding: 0;
     list-style: none;
+    /* Fester Bereich für vier Subtasks: Die Seite wächst nicht mit, alles darüber scrollt (Video 6:40 bis 7:25) */
+    height: 152px;
+    overflow-y: auto;
+    scrollbar-width: thin;
 }
 
 .subtaskList__item {
@@ -197,7 +227,7 @@
 
 .subtaskList__actions {
     display: none;
-    gap: 4px;
+    gap: 0;
 }
 
 .subtaskList__item:hover .subtaskList__actions,
