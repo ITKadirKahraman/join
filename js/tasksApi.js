@@ -7,7 +7,8 @@ const TasksApi = {
     async loadTasks() {
         const data = await firebaseRequest("tasks", "GET");
         const records = data === null ? [] : Object.values(data);
-        return records.map((task) => ({ ...task, description: task.description ?? "", assignedTo: task.assignedTo ?? [], subtasks: task.subtasks ?? [] })); // spread: copy with defaults
+        // The old column "paused" no longer exists: such tasks are shown in "To do" (nothing is lost, the database is only changed when the task is saved)
+        return records.map((task) => ({ ...task, status: task.status === "paused" ? "todo" : task.status, description: task.description ?? "", assignedTo: task.assignedTo ?? [], subtasks: task.subtasks ?? [] })); // spread: copy with defaults
     },
 
     /**
