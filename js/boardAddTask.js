@@ -10,7 +10,7 @@ function addTaskOverlay() {
 
 /**
  * Opens the Add Task window. The new task starts in the column you picked.
- * @param {string} status - "paused", "todo", "inprogress" or "awaitfeedback"
+ * @param {string} status - "todo", "inprogress" or "awaitfeedback"
  */
 function openAddTaskWindow(status) {
     focusBeforeWindow = document.activeElement;
