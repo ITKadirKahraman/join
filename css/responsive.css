@@ -7,15 +7,6 @@
     display: none;
 }
 
-@media (max-width: 1450px) {
-    .card__avatars,
-    .taskAvatar {
-        display: grid;
-        grid-template-columns: repeat(2, max-content);
-        gap: 4px;
-        align-items: center;
-    }
-}
 
 @media (max-width: 1200px) {
   body.show-greeting .greeting-screen {
@@ -75,8 +66,9 @@
     font-size: 18px;
   }
 
+  /* Im Handy-Layout gibt es den Gruß nur als Vollbild am Anfang (Figma), nicht noch einmal unter den Kacheln */
   .summary_greeting {
-    margin-top: 16px;
+    display: none;
   }
 
   .summary_content {
@@ -132,19 +124,6 @@
     display: none;
   }
 
-  .menuBoardResponsive {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100vw;
-    height: 70px;
-    display: flex;
-    background-color: var(--color-menuBoard-background);
-    gap: 4px;
-    padding: 0;
-    flex: 1;
-  }
-
   .menuContainer {
     display: flex;
     justify-content: space-between;
@@ -184,9 +163,6 @@
     color: var(--color-menuBoard-text);
   }
 
-  .menuBoard {
-    display: none;
-  }
   .menuBoardResponsive {
     position: fixed;
     bottom: 0;
@@ -199,10 +175,6 @@
     gap: 4px;
     padding: 0;
     flex: 1;
-  }
-
-  .menuItems:hover {
-    color: var(--color-text);
   }
 
   /* HELP */
@@ -419,7 +391,6 @@
   }
   .summary_header_article_mobile {
     font-size: 18px;
-    align-items: flex-start;
     gap: 10px;
   }
 }
