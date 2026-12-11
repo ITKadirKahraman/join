@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Task</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
     <!-- LINK -->
     <link rel="stylesheet" href="../css/root.css">
     <link rel="stylesheet" href="../css/standard.css">
@@ -15,7 +16,6 @@
     <link rel="stylesheet" href="../css/responsive.css">
     <link rel="stylesheet" href="../css/mobile.css">
     <link rel="stylesheet" href="../style.css">
-    <link rel="shortcut icon" href="../assets/icons/joinFavicon.svg" type="image/x-icon">
     <script>if (new URLSearchParams(location.search).get("fenster") === "1") document.documentElement.classList.add("fenster");</script>
    <script src="../js/script.js"></script>
     <script src="../js/headerMenuAddTask.js" defer></script>
@@ -28,6 +28,7 @@
     <script src="../js/tasksTemplates.js" defer></script>
     <script src="../js/addTaskWindow.js" defer></script>
     <script src="../js/addTaskSubtasks.js" defer></script>
+    <script src="../js/addTaskDropdowns.js" defer></script>
     <script src="../js/addTask.js" defer></script>
 
 
@@ -73,18 +74,25 @@
                         <div class="field">
                             <span class="field__label" id="assignedLabel">Assigned to</span>
                             <div class="assign" id="assignedTo">
-                                <button type="button" class="field__input assign__toggle" id="assignToggle" data-action="toggle-contact-menu" aria-haspopup="true" aria-expanded="false" aria-controls="contactOptions" aria-labelledby="assignedLabel assignToggle">Select contacts to assign</button>
+                                <input type="text" class="field__input assign__toggle" id="assignToggle" data-action="open-contact-menu" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="contactOptions" aria-labelledby="assignedLabel" placeholder="Select contacts to assign" autocomplete="off">
                                 <ul class="assign__options" id="contactOptions" hidden></ul>
                             </div>
                             <div class="assign__selected" id="selectedContacts"></div>
                         </div>
                         <div class="field">
-                            <label class="field__label" for="taskCategory">Category<span class="field__required">*</span></label>
-                            <select class="field__input field__input--select" id="taskCategory" aria-describedby="taskCategory-error">
-                                <option value="">Select task category</option>
-                                <option value="Technical Task">Technical Task</option>
-                                <option value="User Story">User Story</option>
-                            </select>
+                            <label class="field__label" for="categoryToggle">Category<span class="field__required">*</span></label>
+                            <div class="assign" id="categoryDropdown">
+                                <select class="categorySelect" id="taskCategory" tabindex="-1" aria-hidden="true">
+                                    <option value="">Select task category</option>
+                                    <option value="Technical Task">Technical Task</option>
+                                    <option value="User Story">User Story</option>
+                                </select>
+                                <button type="button" class="field__input assign__toggle" id="categoryToggle" data-action="toggle-category-menu" aria-haspopup="true" aria-expanded="false" aria-controls="categoryOptions" aria-describedby="taskCategory-error">Select task category</button>
+                                <ul class="assign__options" id="categoryOptions" hidden>
+                                    <li><button type="button" class="assign__option" data-action="pick-category" data-value="Technical Task" aria-pressed="false">Technical Task</button></li>
+                                    <li><button type="button" class="assign__option" data-action="pick-category" data-value="User Story" aria-pressed="false">User Story</button></li>
+                                </ul>
+                            </div>
                             <p class="field__error" id="taskCategory-error" aria-live="polite"></p>
                         </div>
                         <div class="field">
@@ -94,7 +102,7 @@
                                 <button type="button" class="subtaskInput__plus" data-action="focus-subtask" aria-label="Add subtask">+</button>
                                 <span class="subtaskInput__actions">
                                     <button type="button" data-action="clear-subtask-input" aria-label="Empty the subtask field"><img src="../assets/icons/close.svg" alt=""></button>
-                                    <button type="button" class="subtaskInput__confirm" data-action="add-subtask" aria-label="Add subtask"><img src="../assets/icons/check.svg" alt=""></button>
+                                    <button type="button" class="subtaskInput__confirm" data-action="add-subtask" aria-label="Add subtask"><img src="../assets/icons/checkDark.svg" alt=""></button>
                                 </span>
                             </div>
                             <ul class="subtaskList" id="subtaskList"></ul>
