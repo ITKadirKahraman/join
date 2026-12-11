@@ -14,16 +14,6 @@ The project was developed as a group project at Developer Akademie.
 
 ![JOIN Add Task page](./assets/img/addTask.png)
 
-## Tech Stack
-
-| Technology                 | Purpose                                      |
-| -------------------------- | -------------------------------------------- |
-| HTML5                      | Application structure                        |
-| CSS3                       | Styling and responsive layouts               |
-| JavaScript (Vanilla JS)    | Application logic and interactions           |
-| Firebase Realtime Database | Data storage via REST API                    |
-| Web Crypto API             | Password hashing in the authentication code  |
-
 ## Project Structure
 
 Page logic, API communication, database operations, and HTML templates are separated into individual files. The list below is not necessarily complete.
