@@ -46,14 +46,19 @@ function getGreeting(hour) {
     return "Good evening";
 }
 
-/** Writes the greeting; a guest gets "Good morning!" without a name */
+/** Writes the greeting (as in the design); a guest gets "Good morning!" without a name */
 function showGreeting() {
     const session = getSession();
     const greeting = getGreeting(new Date().getHours());
     const hasUser = session !== null && session.type !== "guest";
 
-    document.getElementById("greeting").textContent = greeting + ",";
-    document.getElementById("greetingName").textContent = hasUser ? session.name : "Guest!";
+    const text = hasUser ? greeting + "," : greeting + "!";
+    const name = hasUser ? session.name : "";
+
+    document.getElementById("greeting").textContent = text;
+    document.getElementById("greetingName").textContent = name;
+    document.querySelector(".summary_greeting_text").textContent = text;
+    document.querySelector(".summary_greeting_person").textContent = name;
 }
 
 /**
@@ -117,6 +122,7 @@ function updateGreetingForScreenSize() {
 /** Called once on load */
 function init() {
     loadSummary();
+    showGreeting();
     updateGreetingForScreenSize();
 }
 
