@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Board</title>
+    <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
     <!-- LINK -->
     <link rel="stylesheet" href="../css/root.css">
     <link rel="stylesheet" href="../css/standard.css">
@@ -19,7 +20,6 @@
     <link rel="stylesheet" href="../css/boardAddTask.css">
     <link rel="stylesheet" href="../css/boardColumns.css">
     <link rel="stylesheet" href="../style.css">
-    <link rel="shortcut icon" href="../assets/icons/joinFavicon.svg" type="image/x-icon">
    <script src="../js/script.js"></script>
     <script src="../js/firebaseConfig.js" defer></script>
     <script src="../js/headerMenuBoard.js" defer></script>
@@ -55,26 +55,15 @@
             </div>
             <p class="board-message" id="boardMessage" role="status"></p>
             <div class="board-columns">
-                <section class="column" aria-labelledby="pausedTitle">
-                    <div class="column__head">
-                        <h2 class="column__title" id="pausedTitle">Paused</h2>
-                        <a class="column__add" href="addTask.html?status=paused" data-action="add-task" data-status="paused" aria-label="Add task to Paused">+</a>
-                    </div>
-                    <div class="column__body">
-                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" hidden></button>
-                        <ul class="column__list" data-status="paused"></ul>
-                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" hidden></button>
-                    </div>
-                </section>
                 <section class="column" aria-labelledby="todoTitle">
                     <div class="column__head">
                         <h2 class="column__title" id="todoTitle">To do</h2>
                         <a class="column__add" href="addTask.html?status=todo" data-action="add-task" data-status="todo" aria-label="Add task to To do">+</a>
                     </div>
                     <div class="column__body">
-                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" hidden></button>
+                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" title="Scroll up" hidden></button>
                         <ul class="column__list" data-status="todo"></ul>
-                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" hidden></button>
+                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" title="Scroll down" hidden></button>
                     </div>
                 </section>
                 <section class="column" aria-labelledby="inprogressTitle">
@@ -83,9 +72,9 @@
                         <a class="column__add" href="addTask.html?status=inprogress" data-action="add-task" data-status="inprogress" aria-label="Add task to In progress">+</a>
                     </div>
                     <div class="column__body">
-                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" hidden></button>
+                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" title="Scroll up" hidden></button>
                         <ul class="column__list" data-status="inprogress"></ul>
-                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" hidden></button>
+                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" title="Scroll down" hidden></button>
                     </div>
                 </section>
                 <section class="column" aria-labelledby="awaitfeedbackTitle">
@@ -94,9 +83,9 @@
                         <a class="column__add" href="addTask.html?status=awaitfeedback" data-action="add-task" data-status="awaitfeedback" aria-label="Add task to Await feedback">+</a>
                     </div>
                     <div class="column__body">
-                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" hidden></button>
+                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" title="Scroll up" hidden></button>
                         <ul class="column__list" data-status="awaitfeedback"></ul>
-                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" hidden></button>
+                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" title="Scroll down" hidden></button>
                     </div>
                 </section>
                 <section class="column" aria-labelledby="doneTitle">
@@ -104,9 +93,9 @@
                         <h2 class="column__title" id="doneTitle">Done</h2>
                     </div>
                     <div class="column__body">
-                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" hidden></button>
+                        <button type="button" class="column__scroll column__scroll--up" data-scroll="-1" aria-label="Scroll up" title="Scroll up" hidden></button>
                         <ul class="column__list" data-status="done"></ul>
-                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" hidden></button>
+                        <button type="button" class="column__scroll column__scroll--down" data-scroll="1" aria-label="Scroll down" title="Scroll down" hidden></button>
                     </div>
                 </section>
             </div>
