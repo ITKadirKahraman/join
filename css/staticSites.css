@@ -356,3 +356,14 @@ article span {
 .helpButton[hidden] {
     display: none;
 }
+
+/* Hover für Hilfe-Symbol und Profilknopf (Checkliste: alle Knöpfe zeigen einen Hover) */
+@media (hover: hover) and (pointer: fine) {
+    .helpButton:hover {
+        opacity: 0.7;
+    }
+
+    .profileButton:hover .nameKuerzel {
+        background-color: var(--color-hover-light);
+    }
+}
