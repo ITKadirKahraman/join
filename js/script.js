@@ -185,3 +185,15 @@ document.addEventListener("DOMContentLoaded", () => {
         showToast(toastMessage);
     }
 });
+
+/**
+ * The start animation (css/start-transition.css) is a view transition from the start page to the login page.
+ * Leaving the login page for any other page would make the browser cancel that transition and report an error in the console,
+ * so the transition is skipped there on purpose.
+ * @param {PageSwapEvent} event
+ */
+window.addEventListener("pageswap", (event) => {
+    if (!event.viewTransition) return;
+    const target = event.activation && event.activation.entry ? new URL(event.activation.entry.url).pathname : "";
+    if (!/login\.html$/.test(target)) event.viewTransition.skipTransition();
+});
