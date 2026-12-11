@@ -101,10 +101,22 @@ gap: 16px;
   grid-template-rows: var(--input-height) 44px;
 }
 
+/* Auf breiten Fenstern reicht eine Zeile für die Fehlermeldung; die Karte passt dann wie im Figma auf den Bildschirm. Der Platz bleibt reserviert, nichts springt. */
+@media (min-width: 481px) {
+  .signup-input {
+    grid-template-rows: var(--input-height) 28px;
+  }
+
+  .signup-input .error-message,
+  #privacy-error {
+    height: 28px;
+  }
+}
+
 .signup-input input {
   width: 100%;
   height: var(--input-height);
-  padding: 0 40px 0 16px;
+  padding: 0 35px 0 var(--input-padding-x);
   box-sizing: border-box;
   border: 1px solid #686868;
 border-radius: 10px;
@@ -130,7 +142,7 @@ font-size: 20px;
 
 .input-icon {
   position: absolute;
-  right: 16px;
+  right: var(--input-padding-x);
   top: calc(var(--input-height) / 2);
   transform: translateY(-50%);
   width: 24px;
@@ -239,7 +251,8 @@ font-size: 20px;
 .signup-input input.input-error:focus {
   border-color: var(--color-error);
 }
-@media (max-width: 900px) {
+/* Wie die Anmeldeseite: erst auf dem Handy (bis 600 px) wird die Karte schmal, auf dem Tablet bleibt sie so breit wie auf dem Desktop */
+@media (max-width: 600px) {
   .signup-card {
     width: min(396px, 100%);
     min-height: 595px;
@@ -257,6 +270,23 @@ font-size: 20px;
   }
 }
 
+/* Handy: Logo und Kopfzeile wie auf der Anmeldeseite (responsive.css, bis 600 px) */
+@media (max-width: 600px) {
+  .signup-header {
+    min-height: 0;
+    padding: 30px 30px 0;
+  }
+
+  .signup-header img {
+    width: 64px;
+    height: auto;
+  }
+
+  .signup-main {
+    padding: 20px 16px 30px;
+  }
+}
+
 @media (max-width: 420px) {
   .signup-card {
     width: 100%;
@@ -268,4 +298,20 @@ font-size: 20px;
     height: auto;
     font-size: 48px;
   }
+}
+
+/* Hover für Logo, Zurück-Pfeil und Links (wie auf der Anmeldeseite) */
+@media (hover: hover) and (pointer: fine) {
+    .logo:hover,
+    .back-link:hover {
+        opacity: 0.8;
+    }
+
+    .footer a:hover {
+        color: var(--secondary-color);
+    }
+
+    .signup-form a:hover {
+        text-decoration: underline;
+    }
 }
