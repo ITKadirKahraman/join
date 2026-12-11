@@ -13,7 +13,7 @@ const emailError = document.getElementById("email-error");
 const passwordError = document.getElementById("password-error");
 
 /** @type {RegExp} Basic email format check */
-const LOGIN_EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const LOGIN_EMAIL_REGEX = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
 
 /**
  * Checks both fields and collects all errors
