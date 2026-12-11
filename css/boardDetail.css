@@ -209,3 +209,13 @@
 .detail__status select:hover {
     border-color: var(--color-primary, #29abe2);
 }
+
+@media (max-width: 350px) {
+    .detail__status {
+        gap: 8px;
+    }
+
+    .detail__status select {
+        padding: 3px;
+    }
+}
