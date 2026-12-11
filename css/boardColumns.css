@@ -1,23 +1,8 @@
 /* Board: columns with a fixed height and arrow bars for scrolling, the move icon and the priority icons on the cards. */
 
-/* The move icon on the card. It also shows on desktop and opens "Move to". All icons are normal pictures from assets/icons. */
-.card__move {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-}
 
-.card__move img {
-    width: 18px;
-    height: 18px;
-}
 
-@media (hover: hover) and (pointer: fine) {
-    .card__move:hover {
-        background-color: var(--color-border-light);
-    }
-}
+
 
 /* Priority on the card and in the detail window. */
 .card__priority img,
@@ -80,18 +65,20 @@
     }
 }
 
-/* Desktop only: the columns are as tall as the window and the rest is scrolled, without a visible scrollbar. */
+/* The arrow bars are not needed any more: the scrollbar stays visible and the mouse wheel works (Checkliste: unnötige Pfeile am Desktop entfernen). */
+.column__scroll {
+    display: none;
+}
+
+/* Desktop only: the columns are as tall as the window and the rest is scrolled. The scrollbar stays visible (Checkliste: Scrollbars nicht verstecken). */
 @media (min-width: 1201px) {
     .column__list {
         max-height: calc(100vh - 340px);
         overflow-y: auto;
-        scrollbar-width: none;
+        scrollbar-width: thin;
+        scrollbar-color: var(--color-menuBoard-background) var(--color-background);
         overscroll-behavior: contain;
         padding: 4px 4px 4px 0;
-    }
-
-    .column__list::-webkit-scrollbar {
-        display: none;
     }
 }
 
