@@ -3,8 +3,11 @@
  * @returns {string}
  */
 function getNameError(name) {
+    if (name.trim() === "") {
+        return "Field is required";
+    }
     if (name.trim().length < 2) {
-        return "Please enter a name (at least 2 characters).";
+        return "Please enter at least 2 characters";
     }
     return "";
 }
@@ -15,8 +18,11 @@ function getNameError(name) {
  */
 function getEmailError(email) {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (email.trim() === "") {
+        return "Field is required";
+    }
     if (!emailPattern.test(email.trim())) {
-        return "Please enter a valid email, e.g. name@mail.com.";
+        return "Please enter a valid email";
     }
     return "";
 }
@@ -28,20 +34,15 @@ function getEmailError(email) {
 function getPhoneError(phone) {
     const phonePattern = /^\+?[0-9 ()\/-]{6,20}$/;
     const digitCount = phone.replace(/\D/g, "").length;
-    if (!phonePattern.test(phone.trim())) {
-        return "Please enter a valid phone number, e.g. +49 1111 111 11 1.";
+    if (phone.trim() === "") {
+        return "Field is required";
     }
-    if (digitCount < 6 || digitCount > 20) {
-        return "Please enter a valid phone number (6-20 digits).";
+    if (!phonePattern.test(phone.trim()) || digitCount < 6) {
+        return "Please enter a valid phone number";
     }
     return "";
 }
 
-/**
- * Shows or clears the error under one field
- * @param {string} fieldId
- * @param {string} errorText
- */
 function showFieldError(fieldId, errorText) {
     document.getElementById(fieldId + "Error").textContent = errorText;
     document.getElementById(fieldId).setAttribute("aria-invalid", String(errorText !== ""));
