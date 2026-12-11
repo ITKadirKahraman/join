@@ -164,16 +164,12 @@ async function moveTask(taskId, newStatus) {
 }
 
 /**
- * Shows or hides the "Move to" menu of a card (phones)
- * @param {number} taskId
+ * The status menu in the detail window moves the task to another column (the way without dragging, for example on a phone)
+ * @param {Event} event
  */
-function toggleMoveMenu(taskId) {
-    const menu = document.querySelector(`.card[data-id="${taskId}"] .card__moveMenu`);
-    if (menu.hidden) {
-        menu.hidden = false;
-    } else {
-        menu.hidden = true;
-    }
+function handleStatusChange(event) {
+    const select = event.target.closest('[data-action="set-status"]');
+    if (select) moveTask(Number(select.dataset.id), select.value);
 }
 
 /** Takes the dashed frame off all columns */
@@ -240,8 +236,6 @@ function handleTaskActions(action, data) {
         toggleSubtask(Number(data.id), Number(data.index));
     } else if (action === "delete-task") {
         deleteTask(Number(data.id));
-    } else if (action === "move-task") {
-        moveTask(Number(data.id), data.status);
     }
 }
 
@@ -255,8 +249,6 @@ function handleShowActions(action, data) {
         openTask(Number(data.id));
     } else if (action === "close-task") {
         closeTask();
-    } else if (action === "toggle-move-menu") {
-        toggleMoveMenu(Number(data.id));
     }
 }
 
@@ -305,6 +297,7 @@ async function loadBoard() {
 function init() {
     document.addEventListener("click", handlePageClick);
     document.addEventListener("keydown", handleKeydown);
+    document.addEventListener("change", handleStatusChange);
     document.addEventListener("dragstart", handleDragStart);
     document.addEventListener("dragend", handleDragEnd);
     document.addEventListener("dragover", handleDragOver);
