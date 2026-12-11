@@ -8,7 +8,17 @@ function openOverlay(config) {
     }
     document.body.insertAdjacentHTML("beforeend", ContactsTemplate.overlay(config));
     document.body.classList.add("no-scroll");
+    document.getElementById("contactPhone").addEventListener("input", sanitizePhoneInput);
     document.getElementById("contactName").focus();
+}
+
+/**
+ * Allows only phone number characters while typing (digits, leading +, spaces, -)
+ * @param {Event} event
+ */
+function sanitizePhoneInput(event) {
+    const cleaned = event.target.value.replace(/[^0-9+\s-]/g, "");
+    event.target.value = cleaned.charAt(0) + cleaned.slice(1).replace(/\+/g, "");
 }
 
 /** Opens the empty "Add contact" overlay */

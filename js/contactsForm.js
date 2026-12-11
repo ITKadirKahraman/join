@@ -27,6 +27,7 @@ function getEmailError(email) {
  */
 function getPhoneError(phone) {
     const phonePattern = /^\+?[0-9 ()\/-]{6,20}$/;
+    const digitCount = phone.replace(/\D/g, "").length;
     if (!phonePattern.test(phone.trim())) {
         return "Please enter a valid phone number, e.g. +49 1111 111 11 1.";
     }
