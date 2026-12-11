@@ -345,3 +345,16 @@ input:focus-visible {
     padding-right: 16px;
   }
 }
+
+/* Hover für das Logo */
+@media (hover: hover) and (pointer: fine) {
+    .logo:hover {
+        opacity: 0.8;
+    }
+}
+
+/* Meldung nach der Registrierung: oben, damit sie die Knöpfe nicht verdeckt */
+body .toast {
+  top: 24px;
+  bottom: auto;
+}
