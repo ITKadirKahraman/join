@@ -166,7 +166,7 @@
 }
 
 .overlay__error {
-    min-height: 24px;
+    min-height: 16px;
     padding: 2px 4px;
     color: var(--color-contacts-error);
     font-size: var(--button-font-size);

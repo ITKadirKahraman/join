@@ -31,6 +31,9 @@ function getPhoneError(phone) {
     if (!phonePattern.test(phone.trim())) {
         return "Please enter a valid phone number, e.g. +49 1111 111 11 1.";
     }
+    if (digitCount < 6 || digitCount > 20) {
+        return "Please enter a valid phone number (6-20 digits).";
+    }
     return "";
 }
 

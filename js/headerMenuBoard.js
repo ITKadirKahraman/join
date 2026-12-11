@@ -1,3 +1,7 @@
+/**
+ * Returns the HTML template for the desktop top header.
+ * @returns {string}
+ */
 function getHeader() {
     return `
     <div class="header">
@@ -19,6 +23,10 @@ function getHeader() {
     `;
 }
 
+/**
+ * Returns the HTML template for the mobile responsive top header.
+ * @returns {string}
+ */
 function getHeaderResponsive() {
     return `
     <img class="logo" src="../assets/icons/logoResponsive.svg" alt="Join Logo">
@@ -38,6 +46,10 @@ function getHeaderResponsive() {
     `;
 }
 
+/**
+ * Returns the HTML template for the desktop sidebar navigation menu.
+ * @returns {string}
+ */
 function getMenuBoard() {
     return `
     <img class="logo" src="../assets/icons/joinDesktop.svg" alt="Join Logo">
@@ -55,6 +67,10 @@ function getMenuBoard() {
     `;
 }
 
+/**
+ * Returns the HTML template for the mobile responsive navigation menu on the Board page.
+ * @returns {string}
+ */
 function getMenuBoardResponsiveBoard() {
     return `
     <nav class="menuContainer">
@@ -63,21 +79,29 @@ function getMenuBoardResponsiveBoard() {
         <a class="menuItems" href="../html/board.html"> <img src="../assets/icons/board.svg" alt="Board Icon">Board</a>
         <a class="menuItems" href="../html/contacts.html"> <img src="../assets/icons/contacts.svg" alt="Contacts Icon">Contacts</a>
         <a class="menuItems menuItems--login" href="../html/login.html" hidden>Log in</a>
-        <a class="menuItems menuItems--login" href="../html/login.html" hidden>Log in</a>
     </nav>
     `
 }
 
+/**
+ * Renders the desktop header and sidebar navigation into the page.
+ */
 function desktop() {
     document.getElementById('topHeader').innerHTML = getHeader();
     document.getElementById('menuBoard').innerHTML = getMenuBoard();
 }
 
+/**
+ * Renders the mobile responsive header and bottom navigation into the page.
+ */
 function mobile() {
     document.getElementById('topHeaderResponsive').innerHTML = getHeaderResponsive();
     document.getElementById('menuBoardResponsiveBoard').innerHTML = getMenuBoardResponsiveBoard();
 }
 
+/**
+ * Initializes the desktop and mobile header and navigation menus.
+ */
 function init() {
     desktop();
     mobile();  
