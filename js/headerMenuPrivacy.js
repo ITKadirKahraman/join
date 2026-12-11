@@ -24,13 +24,11 @@ function getHeaderResponsive() {
     <img class="logo" src="../assets/icons/logoResponsive.svg" alt="Join Logo">
     <div class="header">
         <div class="circle">
-            <a href="help.html" class="helpButton" aria-label="Help">
-                <img class="questionCircle" src="../assets/icons/questionsCircle.svg" alt="">
-            </a>
             <button type="button" class="profileButton" aria-haspopup="true" aria-expanded="false" aria-label="Profile menu">
                 <div class="nameKuerzel">G</div>
             </button>
             <nav class="profileMenu" aria-label="Profile menu" hidden>
+                <a class="profileMenuItem" href="help.html">Help</a>
                 <a class="profileMenuItem" href="legal.html">Legal Notice</a>
                 <a class="profileMenuItem" href="privacy.html">Privacy Policy</a>
                 <button type="button" class="profileMenuItem logoutButton">Log out</button>
