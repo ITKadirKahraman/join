@@ -56,7 +56,7 @@ const TasksTemplate = {
                 <input type="text" class="subtaskList__input" id="subtaskEditInput" value="${ContactsTemplate.escapeHtml(title)}" aria-label="Subtask">
                 <span class="subtaskList__actions subtaskList__actions--visible">
                     <button type="button" data-action="delete-subtask" data-index="${index}" aria-label="Delete subtask"><img src="../assets/icons/delete.svg" alt=""></button>
-                    <button type="button" class="subtaskList__confirm" data-action="save-subtask" data-index="${index}" aria-label="Save subtask"><img src="../assets/icons/check.svg" alt=""></button>
+                    <button type="button" class="subtaskList__confirm" data-action="save-subtask" data-index="${index}" aria-label="Save subtask"><img src="../assets/icons/checkDark.svg" alt=""></button>
                 </span>
             </li>`;
     },
@@ -110,18 +110,6 @@ const TasksTemplate = {
     },
 
     /**
-     * Builds the menu that moves a task to the columns next to it. It is the way to move a card without dragging, for example on a phone.
-     * @param {Task} task
-     * @returns {string}
-     */
-    moveMenu(task) {
-        const index = TasksDB.statuses.indexOf(task.status);
-        const targets = [TasksDB.statuses[index - 1], TasksDB.statuses[index + 1]].filter((status) => status);
-        const buttons = targets.map((status) => `<button type="button" data-action="move-task" data-id="${task.id}" data-status="${status}">${TasksDB.statusTitles[status]}</button>`);
-        return `<div class="card__moveMenu" data-action="keep-menu" hidden><p>Move to</p>${buttons.join("")}</div>`;
-    },
-
-    /**
      * Builds one card for the board.
      * @param {Task} task
      * @param {string} avatarsHtml
@@ -135,7 +123,6 @@ const TasksTemplate = {
                 <article class="card" draggable="true" data-action="open-task" data-id="${task.id}" tabindex="0">
                     <div class="card__top">
                         <span class="card__tag card__tag--${t.categoryClass(task.category)}">${task.category}</span>
-                        <button type="button" class="card__move" data-action="toggle-move-menu" data-id="${task.id}" aria-label="Move task"><img src="../assets/icons/swap.svg" alt=""></button>
                     </div>
                     <h3 class="card__title">${safe(task.title)}</h3>
                     <p class="card__text">${safe(task.description)}</p>
@@ -144,7 +131,6 @@ const TasksTemplate = {
                         <span class="card__avatars">${avatarsHtml}</span>
                         <span class="card__priority card__priority--${task.priority}" title="Priority: ${task.priority}">${t.prioritySymbol(task.priority)}</span>
                     </div>
-                    ${t.moveMenu(task)}
                 </article>
             </li>`;
     },
@@ -199,6 +185,15 @@ const TasksTemplate = {
     },
 
     /**
+     * Builds the options of the status menu in the detail window.
+     * @param {string} current - the status of the task
+     * @returns {string}
+     */
+    statusOptions(current) {
+        return TasksDB.statuses.map((status) => `<option value="${status}"${status === current ? " selected" : ""}>${TasksDB.statusTitles[status]}</option>`).join("");
+    },
+
+    /**
      * Builds the window with all the details of a task.
      * @param {Task} task
      * @param {string} assignedHtml
@@ -219,6 +214,9 @@ const TasksTemplate = {
                 <dt>Due date:</dt><dd>${t.formatDate(task.dueDate)}</dd>
                 <dt>Priority:</dt><dd>${task.priority} <span class="card__priority--${task.priority}" aria-hidden="true">${t.prioritySymbol(task.priority)}</span></dd>
             </dl>
+            <label class="detail__status" for="detailStatus">Status:
+                <select id="detailStatus" data-action="set-status" data-id="${task.id}">${t.statusOptions(task.status)}</select>
+            </label>
             <h3 class="detail__heading">Assigned To:</h3>
             <ul class="detail__list">${assignedHtml}</ul>
             <h3 class="detail__heading">Subtasks</h3>
