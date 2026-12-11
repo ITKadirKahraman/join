@@ -109,8 +109,22 @@
     }
 
     .addTask__buttons {
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: flex-end;
+    }
+
+    /* Clear und Create bleiben auch bei 320 px nebeneinander (Checkliste/Video: nie untereinander) */
+    .addTask__button {
+        flex: 0 1 auto;
+        justify-content: center;
+        min-width: 0;
+    }
+
+    @media (max-width: 420px) {
+        .addTask__button {
+            padding: 0 12px;
+            gap: 6px;
+        }
     }
 
     /* BOARD MOBILE */
@@ -153,9 +167,6 @@
         margin-bottom: 100px;
     }
 
-    .card__move {
-        display: block;
-    }
 
     .add-task-btn {
         width: 40px;
